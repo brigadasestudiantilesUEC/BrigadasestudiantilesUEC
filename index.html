@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Brigadas</title>
+
+    <link rel="stylesheet" href="CSS/index.css">
+
+</head>
+
+<body class="index">
+
+    <header>
+
+        <h1>🎓UNIDAD EDUCATIVA "CAYAMBE"</h1>
+
+        <p>Sistema de Registro de Brigadas Estudiantiles</p>
+
+    </header>
+
+    <div class="header">
+
+        <h1>Registro de Estudiantes</h1>
+
+    </div>
+
+    <nav>
+
+        <div class="dropdown">
+
+            <button class="dropbtn">
+                📚 Brigadas
+            </button>
+
+            <div class="dropdown-content">
+
+                <a href="banda de paz.html">🎺 Banda de Paz</a>
+
+                <a href="Periodismo.html">📰 Periodismo</a>
+
+                <a href="Futbol.html">⚽ Fútbol</a>
+
+                <a href="Basquet.html">🏀 Básquet</a>
+
+                <a href="medioambiente.html">🌱 Medio Ambiente</a>
+
+                <a href="Seguridad.html">🛡️ Seguridad</a>
+
+                <a href="Danza.html">💃 Danza</a>
+
+                <a href="primeros.html">⛑️ Primeros Auxilios</a>
+
+                <a href="Bastoneras.html">✨ Bastoneras</a>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+    <section>
+
+        <h2 class="titu">📝 Registro de Estudiantes</h2>
+
+        <form class="registro" id="registroForm">
+
+            <label for="nombre">Nombre:</label>
+
+            <input
+                type="text"
+                id="nombre"
+                maxlength="100"
+                autocomplete="name"
+                required
+            >
+
+            <label for="curso">Curso:</label>
+
+            <input
+                type="text"
+                id="curso"
+                maxlength="50"
+                required
+            >
+
+            <label for="correo">Correo:</label>
+
+            <input
+                type="email"
+                id="correo"
+                maxlength="100"
+                autocomplete="email"
+                required
+            >
+
+            <label for="brigada">Brigada:</label>
+
+            <select id="brigada" required>
+
+                <option value="">
+                    Seleccione una opción
+                </option>
+
+                <option value="Banda de Paz">
+                    Banda de Paz
+                </option>
+
+                <option value="Periodismo">
+                    Periodismo
+                </option>
+
+                <option value="Fútbol">
+                    Fútbol
+                </option>
+
+                <option value="Básquet">
+                    Básquet
+                </option>
+
+                <option value="Medio Ambiente">
+                    Medio Ambiente
+                </option>
+
+                <option value="Seguridad">
+                    Seguridad
+                </option>
+
+                <option value="Danza">
+                    Danza
+                </option>
+
+                <option value="Primeros Auxilios">
+                    Primeros Auxilios
+                </option>
+
+                <option value="Bastoneras">
+                    Bastoneras
+                </option>
+
+            </select>
+
+            <button type="submit" id="btnRegistrar">
+
+                Registrarse
+
+            </button>
+
+        </form>
+
+    </section>
+
+<script>
+
+const URL_SCRIPT = "https://script.google.com/macros/s/AKfycbywbIR_LcRjNzeALV5SO_vb0nsjmTzoXg3ZxKSspqL2fGg22cJZdRaUdvX75z--LVVY/exec";
+
+document.getElementById("registroForm").addEventListener("submit", async function(e){
+
+    e.preventDefault();
+
+    const formData = new FormData();
+
+    formData.append("nombre", document.getElementById("nombre").value);
+    formData.append("curso", document.getElementById("curso").value);
+    formData.append("correo", document.getElementById("correo").value);
+    formData.append("brigada", document.getElementById("brigada").value);
+
+    try {
+
+        await fetch(URL_SCRIPT, {
+            method: "POST",
+            body: formData,
+            mode: "no-cors"
+        });
+
+        alert("Registro enviado correctamente");
+
+        document.getElementById("registroForm").reset();
+
+    } catch(error) {
+
+        console.error(error);
+
+        alert("Error al enviar los datos");
+
+    }
+
+});
+
+</script>
+
+</body>
+
+</html>
